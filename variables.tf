@@ -35,7 +35,12 @@ variable "instance_type" {
 }
 
 variable "allowed_ssh_cidr" {
-  description = "CIDR blocks allowed for SSH"
+  description = "CIDR blocks allowed to connect over SSH. The default allows only the VPC."
   type        = list(string)
-  default     = ["0.0.0.0/0"] # In production, restrict this!
+  default     = ["10.0.0.0/16"]
+
+  validation {
+    condition     = !contains(var.allowed_ssh_cidr, "0.0.0.0/0")
+    error_message = "SSH must not be open to the whole internet. Use your own IP address, such as 203.0.113.5/32."
+  }
 }

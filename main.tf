@@ -14,7 +14,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "terraform-challenge"
+      Project     = var.project_name
       Environment = var.environment
       ManagedBy   = "terraform"
     }

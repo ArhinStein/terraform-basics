@@ -30,7 +30,7 @@ resource "aws_security_group" "web" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  # All outbound
+  # Outbound access is needed to install packages.
   egress {
     description = "All outbound"
     from_port   = 0
